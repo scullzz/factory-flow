@@ -1,0 +1,39 @@
+{
+  "name": "@factory/api",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "tsc-watch --onSuccess 'node dist/main.js'",
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "seed:demo": "npm run build && node dist/seed.js",
+    "migrate:legacy": "npm run build && node dist/import-legacy.js",
+    "seed:settlements": "npm run build && node dist/seed-settlements.js",
+    "seed:xoja": "npm run build && node dist/seed-xoja.js",
+    "catalog:materials": "npm run build && node dist/ensure-materials.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.1.0",
+    "@nestjs/core": "^11.1.0",
+    "@nestjs/platform-express": "^11.1.0",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/swagger": "^11.2.0",
+    "@nestjs/throttler": "^6.4.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.2",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^17.2.0",
+    "helmet": "^8.1.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "pg": "^8.16.3"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "tsc-watch": "^7.1.1",
+    "@types/node": "^22.18.0",
+    "@types/express": "^5.0.3",
+    "@types/cookie-parser": "^1.4.9",
+    "@types/pg": "^8.15.5"
+  }
+}

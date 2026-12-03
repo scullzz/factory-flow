@@ -1,0 +1,35 @@
+name: xoja-factory-payroll-check
+services:
+  app:
+    image: xoja-factory-app:20261120-opening-payroll
+    restart: unless-stopped
+    env_file: ./config/app.env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3001
+      NODE_OPTIONS: --max-old-space-size=384
+      DATABASE_URL: postgresql://xoja:${POSTGRES_PASSWORD}@postgres:5432/xoja_prod
+      APP_ORIGIN: https://xoja-factory.uz
+      TRUST_PROXY: '1'
+    ports: [127.0.0.1:3188:3001]
+    networks: [private, edge]
+    mem_limit: 512m
+    cpus: 0.75
+    pids_limit: 128
+    read_only: true
+    tmpfs: ["/tmp:size=16m,mode=1777"]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3001/').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      start_period: 30s
+      retries: 5
+    logging:
+      driver: json-file
+      options: { max-size: 10m, max-file: '3' }
+networks:
+  private: { external: true, name: xoja-factory_private }
+  edge: { external: true, name: xoja-factory_edge }

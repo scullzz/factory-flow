@@ -1,0 +1,36 @@
+name: factory-flow
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: factory
+      POSTGRES_DB: factory_flow
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run setup first}
+    ports:
+      - "127.0.0.1:55433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U factory -d factory_flow"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  factory:
+    build: .
+    restart: unless-stopped
+    profiles: ["app"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: apps/api/.env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 3001
+      DATABASE_URL: postgresql://factory:${POSTGRES_PASSWORD}@postgres:5432/factory_flow
+      TRUST_PROXY: "1"
+    ports:
+      - "127.0.0.1:3001:3001"
+volumes:
+  postgres-data:

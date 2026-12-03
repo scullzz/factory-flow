@@ -1,0 +1,39 @@
+{
+  "name": "factory-flow",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n api,web \"npm run dev -w apps/api\" \"npm run dev -w apps/web\"",
+    "build": "npm run build -w apps/api && npm run build -w apps/web",
+    "start": "npm run start -w apps/api",
+    "setup": "node scripts/setup.mjs",
+    "seed:demo": "npm run seed:demo -w apps/api",
+    "test": "npm run build -w apps/api && node --test tests/*.test.cjs",
+    "test:e2e": "playwright test",
+    "preview": "concurrently -k -n api,web \"npm run start -w apps/api\" \"npm run preview -w apps/web -- --port 5173\"",
+    "db:up": "docker compose up -d postgres",
+    "db:down": "docker compose stop postgres",
+    "seed:settlements": "npm run seed:settlements -w apps/api",
+    "seed:xoja": "npm run seed:xoja -w apps/api",
+    "catalog:materials": "npm run catalog:materials -w apps/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0",
+    "@playwright/test": "^1.55.0",
+    "prettier": "^3.6.2"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "overrides": {
+    "@nestjs/platform-express": {
+      "multer": "^2.5.0"
+    },
+    "@nestjs/swagger": {
+      "js-yaml": "^5.4.1"
+    }
+  }
+}

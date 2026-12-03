@@ -1,0 +1,5 @@
+# Replace with your real domain. Set APP_ORIGIN=https://factory.example.com in apps/api/.env.
+factory.example.com {
+    encode zstd gzip
+    reverse_proxy 127.0.0.1:3001
+}
